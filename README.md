@@ -1,62 +1,37 @@
-# Flight Search Application
+# Flight Search
 
-A web application that allows users to search for flights using the Amadeus Flight Offers Search API.
+**A flight search page in plain HTML, CSS and JavaScript:** type two cities, pick your dates and compare offers. No framework and no build step.
+
+![JavaScript](https://img.shields.io/badge/JavaScript-no%20framework-F7DF1E?logo=javascript&logoColor=black)
+![Status: needs a new data source](https://img.shields.io/badge/status-needs%20a%20new%20data%20source-f0ad4e)
+
+> [!IMPORTANT]
+> **Live search no longer works.** The page used Amadeus's self-service API, which was switched off in July 2026. The interface still opens, but a search returns an error until another provider is connected.
 
 ## Features
 
-- Search for flights by origin, destination, and dates
-- View flight details including price, duration, and airline
-- Support for round-trip and one-way flights
-- Responsive design for desktop and mobile devices
+- City suggestions while you type
+- One-way and round trips, with dates that can't run backwards
+- Sort by price, or show direct flights only
+- A details window with every leg, stop and airline
+- Works on phones and desktops
 
-## Getting Started
+## Open it
 
-### Prerequisites
+```bash
+git clone https://github.com/Baraa-Rj/Flights-Detector
+```
 
-- A modern web browser (Chrome, Firefox, Safari, Edge)
-- Internet connection
+Open `index.html` in a browser.
 
-### Installation
+## Connecting another provider
 
-1. Clone or download this repository
-2. Open the `index.html` file in your web browser
+All network code is in two functions in [`app.js`](app.js): `getAccessToken()` and `fetchFlightOffers()`. Replace those and the rest of the page keeps working, as long as the results have the same shape.
 
-No server setup is required as this is a client-side application.
+Keep the provider's key on a small server of your own. Anything placed in `app.js` can be read by every visitor.
 
-## How to Use
-
-1. Enter the origin airport code (e.g., JFK, LAX, LHR)
-2. Enter the destination airport code (e.g., CDG, SFO, DXB)
-3. Select a departure date
-4. Optionally select a return date for round-trip flights
-5. Select the number of adult passengers
-6. Click "Search Flights" to see available flight options
-
-## API Information
-
-This application uses the Amadeus Flight Offers Search API:
-- Documentation: [https://developers.amadeus.com/self-service/category/air/api-doc/flight-offers-search](https://developers.amadeus.com/self-service/category/air/api-doc/flight-offers-search)
-
-API credentials are included in the code:
-- API Key: tLhHwRDQ3QpdAEmRR5E7F2vsSXsG9rfJ
-- API Secret: OOJHRrmBQRIsriBK
-
-## Known Limitations
-
-- This application uses the Amadeus test environment, which has limited data
-- Some airport codes may not return results in the test environment
-- API rate limits may apply
-
-## File Structure
-
-- `index.html`: HTML structure of the application
-- `styles.css`: CSS styling for the application
-- `app.js`: JavaScript code that handles API calls and UI interactions
-
-## License
-
-This project is available for personal and educational use.
-
-## Acknowledgements
-
-- [Amadeus for Developers](https://developers.amadeus.com/) for providing the flight search API 
+| File | Contents |
+|---|---|
+| `index.html` | Page structure |
+| `styles.css` | Layout and responsive rules |
+| `app.js` | Validation, search, sorting, filtering and rendering |
